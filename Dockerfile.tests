@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+WORKDIR /workspace
+
+# Copy requirements first
+COPY tests/requirements.txt ./
+
+# Install requirements (pytest, requests, allure-pytest, etc.)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy tests into the container
+COPY tests/ ./tests
+
+# Run pytest with reports
+CMD ["pytest", "tests/functional", "tests/integration", "tests/security", \
+     "--alluredir=reports/allure-results", \
+     "--html=reports/report.html", \
+     "--self-contained-html"]
